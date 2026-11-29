@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.278.0-1
+
+- Sync upstream image [ghcr.io/metacubex/metacubexd:v1.278.0](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
+- Upstream project: [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd).
+- Upstream release: [v1.278.0](https://github.com/MetaCubeX/metacubexd/releases/tag/v1.278.0).
+- Upstream changelog summary:
+  - **ui:** show client source IP tags on the Data Usage page ([#2284](https://github.com/MetaCubeX/metacubexd/issues/2284))...
+  - **agent:** apply prepend/append directives after other overlay keys ([#2281](https://github.com/MetaCubeX/metacubexd/issues/2281))...
+  - **ui:** move profiles page to profiles/index.vue so visual editor renders ([#2283](https://github.com/MetaCubeX/metacubexd/issues/2283))...
+  - **ui:** use the selected node provider for latency tests ([#2285](https://github.com/MetaCubeX/metacubexd/issues/2285))...
+
+
 ## 1.277.1-1
 
 - Sync upstream image [ghcr.io/metacubex/metacubexd:v1.277.1](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
