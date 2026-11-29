@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.12.1-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.1](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.1](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.1).
+- Upstream changelog summary:
+  - **账号列表的排序记住了**：换排序方式、切升降序后，刷新或重开浏览器都保持最后的选择；「清除筛选」会一并复位回默认。偏好存在浏览器本地，不同浏览器各记各的。
+  - **国际版账号 `/v1/models` 可能返回空列表（#502）**：global 模型目录探测的
+  - `/v3/config` 主路仍用默认桌面单段 UA，被上游 400 后只剩企业端点补缺，模型少的
+  - 账号直接空列表；现在该路也强制三段式 CLI UA（与 `fetchV3Models`、面板模型中心
+  - 一致）。需要配套上游更新。
+  - **积分收支折线图的量级差看不出来（#500）**：折线视图原先用左右双 Y 轴各自缩放，
+
+
 ## 2.12.0-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.0](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
