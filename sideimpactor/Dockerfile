@@ -24,7 +24,7 @@ RUN apk add --no-cache jq tzdata
 WORKDIR /app
 
 COPY package.json /app/package.json
-RUN npm install --omit=dev --no-audit --no-fund
+RUN npm install --omit=dev --no-audit --no-fund --ignore-scripts
 
 COPY --from=build /src/frontend/dist/ /app/public/
 COPY server.mjs /app/server.mjs
