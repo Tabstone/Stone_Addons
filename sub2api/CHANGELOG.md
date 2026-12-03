@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.27-1
+
+- Sync upstream image [weishaw/sub2api:0.2.27](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.27](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.27).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 内容审计新增"排除账户"豁免机制并优化同步前置拦截性能；网关在限流/号池冷却时返回 Retry-After，并对 OpenAI 上游出字前的连接重置自动重试一次。
+  - 风控：内容审计支持配置排除账户，命中排除账户的请求豁免内容审计，同时优化同步前置拦截性能
+  - 分组：Codex 模型清单新增"保留上游隐藏的自动模式"开关（默认关闭），开启后 codex-auto-review 等上游隐藏模式原样下发
+  - OpenAI：API Key 账号可通过 openai_chat_session_id 在 Chat Completions 上游发送按 API Key 隔离的 X-Session-ID，便于 vllm-router 等自建路由保持会话粘性
+  - 账号：所有支持账号级自动停调阈值的平台（Kimi / 智谱 GLM / MiniMax / OpenCode Go / Command Code 等）均可在创建与编辑弹窗中配置该阈值
+
+
 ## 0.2.26-1
 
 - Sync upstream image [weishaw/sub2api:0.2.26](https://hub.docker.com/r/weishaw/sub2api).

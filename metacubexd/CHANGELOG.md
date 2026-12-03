@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.278.1-1
+
+- Sync upstream image [ghcr.io/metacubex/metacubexd:v1.278.1](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
+- Upstream project: [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd).
+- Upstream release: [v1.278.1](https://github.com/MetaCubeX/metacubexd/releases/tag/v1.278.1).
+- Upstream changelog summary:
+  - **release:** verify UI version before publishing ([#2289](https://github.com/MetaCubeX/metacubexd/issues/2289))...
+  - **ui:** probe proxy groups by their own name ([#2287](https://github.com/MetaCubeX/metacubexd/issues/2287))...
+
+
 ## 1.278.0-1
 
 - Sync upstream image [ghcr.io/metacubex/metacubexd:v1.278.0](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
