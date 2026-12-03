@@ -1,0 +1,30 @@
+name: SideRelay
+version: "1.28.10-1"
+slug: siderelay
+description: iPhone and iPad app signing, installation, and auto-refresh portal with persistent data and secrets
+url: https://github.com/Tabstone/Stone_Addons/tree/main/siderelay
+image: ghcr.io/tabstone/stone_addons-siderelay
+arch:
+  - amd64
+  - aarch64
+init: false
+host_network: true
+map:
+  - addon_config:rw
+ports:
+  18785/tcp: 18785
+ports_description:
+  18785/tcp: SideRelay web portal
+webui: http://[HOST]:[PORT:18785]/
+options:
+  TZ: Asia/Shanghai
+  MDNS: true
+  WEB_BIND: 0.0.0.0
+  env_vars: []
+schema:
+  TZ: str?
+  MDNS: bool
+  WEB_BIND: str
+  env_vars:
+    - name: match(^[A-Za-z_][A-Za-z0-9_]*$)
+      value: str?

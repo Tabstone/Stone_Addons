@@ -1,0 +1,136 @@
+name: Build SideRelay image
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - siderelay/**
+      - .github/workflows/siderelay-image.yml
+  pull_request:
+    paths:
+      - siderelay/**
+      - .github/workflows/siderelay-image.yml
+  workflow_dispatch:
+
+env:
+  IMAGE: ghcr.io/tabstone/stone_addons-siderelay
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }} image
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            platform: linux/amd64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Read add-on and upstream versions
+        id: metadata
+        run: |
+          set -euo pipefail
+          version="$(awk '/^version:/{gsub(/"/, "", $2); print $2; exit}' siderelay/config.yaml)"
+          set -a
+          . siderelay/upstream.env
+          set +a
+          if [ -z "$version" ] || [ -z "$UPSTREAM_VERSION" ]; then
+            echo "Unable to read SideRelay version or upstream version." >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "upstream_version=$UPSTREAM_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Download upstream Docker release
+        run: |
+          set -euo pipefail
+          archive="SideRelay-Docker-${{ steps.metadata.outputs.upstream_version }}-${{ matrix.platform == 'linux/amd64' && 'linux-amd64' || 'linux-arm64' }}.tar.gz"
+          url="https://github.com/arkemys-consulting/SideRelay/releases/download/docker-v${{ steps.metadata.outputs.upstream_version }}/${archive}"
+          curl --http1.1 -fL --retry 3 --retry-all-errors -o "/tmp/${archive}" "$url"
+          checksums_url="https://github.com/arkemys-consulting/SideRelay/releases/download/docker-v${{ steps.metadata.outputs.upstream_version }}/SHA256SUMS"
+          curl --http1.1 -fL --retry 3 --retry-all-errors -o /tmp/SHA256SUMS "$checksums_url"
+          expected="$(awk -v archive="$archive" '$2 == archive || $2 == "*" archive { print $1; exit }' /tmp/SHA256SUMS)"
+          if [ -z "$expected" ]; then
+            echo "Unable to find ${archive} in SHA256SUMS." >&2
+            exit 1
+          fi
+          printf '%s  %s\n' "$expected" "/tmp/${archive}" | sha256sum -c -
+          docker load -i "/tmp/${archive}" | tee /tmp/docker-load.txt
+          upstream_image="$(awk '/Loaded image:/{print $3}' /tmp/docker-load.txt | tail -n 1)"
+          if [ -z "$upstream_image" ]; then
+            upstream_image="$(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^siderelay:' | head -n 1)"
+          fi
+          if [ -z "$upstream_image" ]; then
+            echo "Unable to determine the loaded SideRelay image tag." >&2
+            exit 1
+          fi
+          echo "upstream_image=$upstream_image" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build wrapper image
+        run: |
+          set -euo pipefail
+          docker build \
+            --platform "${{ matrix.platform }}" \
+            --build-arg "BUILD_FROM=${{ steps.metadata.outputs.upstream_image }}" \
+            --tag "${IMAGE}:${{ steps.metadata.outputs.version }}-${{ matrix.arch }}" \
+            siderelay
+
+      - name: Push image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker push "${IMAGE}:${{ steps.metadata.outputs.version }}-${{ matrix.arch }}"
+
+  manifest:
+    name: Publish multi-arch manifest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Read add-on version
+        id: metadata
+        run: |
+          set -euo pipefail
+          version="$(awk '/^version:/{gsub(/"/, "", $2); print $2; exit}' siderelay/config.yaml)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish manifest
+        run: |
+          set -euo pipefail
+          docker buildx imagetools create \
+            --tag "${IMAGE}:${{ steps.metadata.outputs.version }}" \
+            --tag "${IMAGE}:latest" \
+            "${IMAGE}:${{ steps.metadata.outputs.version }}-amd64" \
+            "${IMAGE}:${{ steps.metadata.outputs.version }}-aarch64"
