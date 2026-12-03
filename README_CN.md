@@ -47,6 +47,7 @@ https://github.com/Tabstone/Stone_Addons
 - TabS Cleaner 在本仓库内构建，并通过 `.github/workflows/tabs-cleaner-image.yml` 发布到 GHCR，构建架构以它的 `config.yaml` 为准。
 - Side Impactor 从上游 commit 构建，SideRelay 从上游 Docker release 归档封装；二者均由各自的 add-on 镜像工作流发布为 GHCR 预构建镜像。
 - 仓库级 GitHub Actions 会检查上游镜像标签、release 与 commit，并自动同步对应的 add-on 元数据与 `CHANGELOG.md`。
+- 同步 PR 会等待元数据校验和受影响的 add-on 镜像构建通过，再自动执行 squash merge。
 - SideImpactor 跟踪上游 commit，使用基于日期的包装版本；SideRelay 跟踪 `docker-v*` release，使用“上游版本-包装序号”的版本格式。
 - 同步 workflow 生成 changelog 时会优先补充上游 release 或 tag 链接；如果上游没有发布说明，则降级写入上游项目地址和镜像地址。
 - 具体的使用方式、持久化目录、端口和配置项说明，请查看各 add-on 目录下的 `DOCS.md`。

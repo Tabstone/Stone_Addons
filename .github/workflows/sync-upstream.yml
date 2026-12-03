@@ -253,15 +253,51 @@ jobs:
           PR_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
         run: |
           set -euo pipefail
-          PR_BRANCH=$(gh pr view "$PR_NUMBER" --json headRefName --jq .headRefName)
-          if [ -z "$PR_BRANCH" ]; then
-            printf 'Unable to resolve PR head branch for PR %s.\n' "$PR_NUMBER"
+          PR_INFO=$(gh pr view "$PR_NUMBER" --json headRefName,headRefOid)
+          PR_BRANCH=$(printf '%s' "$PR_INFO" | python3 -c "import json,sys; print(json.load(sys.stdin).get('headRefName', ''))")
+          PR_HEAD_SHA=$(printf '%s' "$PR_INFO" | python3 -c "import json,sys; print(json.load(sys.stdin).get('headRefOid', ''))")
+          if [ -z "$PR_BRANCH" ] || [ -z "$PR_HEAD_SHA" ]; then
+            printf 'Unable to resolve PR head branch and SHA for PR %s.\n' "$PR_NUMBER"
             exit 1
           fi
-          run_url=$(gh workflow run addon-metadata.yml --ref "$PR_BRANCH")
-          run_id="${run_url##*/}"
-          if [[ ! "$run_id" =~ ^[0-9]+$ ]]; then
-            printf 'Unable to resolve workflow run ID from: %s\n' "$run_url"
+
+          list_runs() {
+            gh run list \
+              --workflow addon-metadata.yml \
+              --event workflow_dispatch \
+              --branch "$PR_BRANCH" \
+              --limit 50 \
+              --json databaseId,headSha
+          }
+
+          existing_ids=$(list_runs | python3 -c "
+          import json, sys
+          head_sha = sys.argv[1]
+          print(' '.join(str(run['databaseId']) for run in json.load(sys.stdin) if run.get('headSha') == head_sha))
+          " "$PR_HEAD_SHA")
+          gh workflow run addon-metadata.yml --ref "$PR_BRANCH"
+
+          run_id=""
+          for _ in $(seq 1 24); do
+            run_id=$(list_runs | python3 -c "
+          import json, sys
+          head_sha = sys.argv[1]
+          existing = set(sys.argv[2].split())
+          runs = [
+              int(run['databaseId'])
+              for run in json.load(sys.stdin)
+              if run.get('headSha') == head_sha and str(run['databaseId']) not in existing
+          ]
+          print(max(runs, default=''))
+          " "$PR_HEAD_SHA" "$existing_ids")
+            if [ -n "$run_id" ]; then
+              break
+            fi
+            sleep 5
+          done
+
+          if [ -z "$run_id" ]; then
+            printf 'Unable to find the dispatched addon metadata workflow run for %s.\n' "$PR_HEAD_SHA"
             exit 1
           fi
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
@@ -276,6 +312,7 @@ jobs:
           set -euo pipefail
           TIMEOUT_SECONDS=900
           start_time=$(date +%s)
+          not_found_attempts=0
 
           if [ -z "$RUN_ID" ]; then
             printf 'Workflow run ID is missing.\n'
@@ -284,9 +321,18 @@ jobs:
 
           while true; do
             if ! run_json=$(gh run view "$RUN_ID" --json status,conclusion 2>&1); then
+              if printf '%s' "$run_json" | grep -qiE 'HTTP 404|not found'; then
+                not_found_attempts=$((not_found_attempts + 1))
+                if [ "$not_found_attempts" -le 12 ]; then
+                  printf 'Workflow run %s is not visible yet (attempt %s/12).\n' "$RUN_ID" "$not_found_attempts"
+                  sleep 5
+                  continue
+                fi
+              fi
               printf 'Failed to inspect workflow run %s: %s\n' "$RUN_ID" "$run_json"
               exit 1
             fi
+            not_found_attempts=0
             status=$(echo "$run_json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('status',''))")
             conclusion=$(echo "$run_json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('conclusion',''))")
 
@@ -306,10 +352,128 @@ jobs:
             sleep 5
           done
 
+      - name: Wait for add-on image workflows
+        id: wait_images
+        if: steps.update.outputs.changed == 'true' && steps.create_pr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ secrets.PAT }}
+          GITHUB_TOKEN: ${{ secrets.PAT }}
+          PR_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
+        run: |
+          set -euo pipefail
+          PR_INFO=$(gh pr view "$PR_NUMBER" --json headRefName,headRefOid)
+          PR_BRANCH=$(printf '%s' "$PR_INFO" | python3 -c "import json,sys; print(json.load(sys.stdin).get('headRefName', ''))")
+          PR_HEAD_SHA=$(printf '%s' "$PR_INFO" | python3 -c "import json,sys; print(json.load(sys.stdin).get('headRefOid', ''))")
+          if [ -z "$PR_BRANCH" ] || [ -z "$PR_HEAD_SHA" ]; then
+            printf 'Unable to resolve PR head branch and SHA for PR %s.\n' "$PR_NUMBER"
+            exit 1
+          fi
+
+          CHANGED_FILES=$(gh pr diff "$PR_NUMBER" --name-only)
+          WORKFLOWS=()
+          for addon in sideimpactor siderelay; do
+            if printf '%s\n' "$CHANGED_FILES" | grep -q "^${addon}/"; then
+              WORKFLOWS+=(".github/workflows/${addon}-image.yml")
+            fi
+          done
+
+          if [ "${#WORKFLOWS[@]}" -eq 0 ]; then
+            printf 'No add-on image workflows are affected by this sync.\n'
+            echo "head_sha=$PR_HEAD_SHA" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          find_run_id() {
+            local workflow="$1"
+            gh run list \
+              --workflow "$workflow" \
+              --event pull_request \
+              --branch "$PR_BRANCH" \
+              --limit 50 \
+              --json databaseId,headSha |
+              python3 -c "
+          import json, sys
+          head_sha = sys.argv[1]
+          runs = [
+              int(run['databaseId'])
+              for run in json.load(sys.stdin)
+              if run.get('headSha') == head_sha
+          ]
+          print(max(runs, default=''))
+          " "$PR_HEAD_SHA"
+          }
+
+          wait_for_run() {
+            local workflow="$1"
+            local run_id="$2"
+            local timeout_seconds=3600
+            local start_time not_found_attempts run_json status conclusion elapsed
+            start_time=$(date +%s)
+            not_found_attempts=0
+
+            while true; do
+              if ! run_json=$(gh run view "$run_id" --json status,conclusion 2>&1); then
+                if printf '%s' "$run_json" | grep -qiE 'HTTP 404|not found'; then
+                  not_found_attempts=$((not_found_attempts + 1))
+                  if [ "$not_found_attempts" -le 12 ]; then
+                    printf 'Workflow run %s is not visible yet (attempt %s/12).\n' "$run_id" "$not_found_attempts"
+                    sleep 5
+                    continue
+                  fi
+                fi
+                printf 'Failed to inspect workflow run %s: %s\n' "$run_id" "$run_json"
+                exit 1
+              fi
+              not_found_attempts=0
+              status=$(printf '%s' "$run_json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('status',''))")
+              conclusion=$(printf '%s' "$run_json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('conclusion',''))")
+
+              if [ "$status" = "completed" ]; then
+                if [ "$conclusion" = "success" ]; then
+                  printf 'Workflow %s completed successfully (run %s).\n' "$workflow" "$run_id"
+                  return 0
+                fi
+                printf 'Workflow %s completed with conclusion: %s (run %s)\n' "$workflow" "$conclusion" "$run_id"
+                exit 1
+              fi
+
+              elapsed=$(( $(date +%s) - start_time ))
+              if [ "$elapsed" -ge "$timeout_seconds" ]; then
+                printf 'Timed out after %s seconds waiting for workflow %s (run %s).\n' "$timeout_seconds" "$workflow" "$run_id"
+                exit 1
+              fi
+              sleep 10
+            done
+          }
+
+          for workflow in "${WORKFLOWS[@]}"; do
+            run_id=""
+            for _ in $(seq 1 24); do
+              run_id=$(find_run_id "$workflow")
+              if [ -n "$run_id" ]; then
+                break
+              fi
+              sleep 5
+            done
+            if [ -z "$run_id" ]; then
+              printf 'Unable to find the pull request workflow run for %s at %s.\n' "$workflow" "$PR_HEAD_SHA"
+              exit 1
+            fi
+            wait_for_run "$workflow" "$run_id"
+          done
+          echo "head_sha=$PR_HEAD_SHA" >> "$GITHUB_OUTPUT"
+
       - name: Merge pull request
         if: steps.update.outputs.changed == 'true' && steps.create_pr.outputs.pull-request-number
         env:
           GH_TOKEN: ${{ secrets.PAT }}
           GITHUB_TOKEN: ${{ secrets.PAT }}
           PR_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
-        run: gh pr merge "$PR_NUMBER" --squash --delete-branch
+          PR_HEAD_SHA: ${{ steps.wait_images.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PR_HEAD_SHA" ]; then
+            printf 'Validated pull request head SHA is missing.\n'
+            exit 1
+          fi
+          gh pr merge "$PR_NUMBER" --squash --delete-branch --match-head-commit "$PR_HEAD_SHA"
