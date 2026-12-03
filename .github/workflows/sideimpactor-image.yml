@@ -1,0 +1,111 @@
+name: Build SideImpactor image
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - sideimpactor/**
+      - .github/workflows/sideimpactor-image.yml
+  pull_request:
+    paths:
+      - sideimpactor/**
+      - .github/workflows/sideimpactor-image.yml
+  workflow_dispatch:
+
+env:
+  IMAGE: ghcr.io/tabstone/stone_addons-sideimpactor
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }} image
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            platform: linux/amd64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Read add-on version and upstream commit
+        id: metadata
+        run: |
+          set -euo pipefail
+          version="$(awk '/^version:/{gsub(/"/, "", $2); print $2; exit}' sideimpactor/config.yaml)"
+          set -a
+          . sideimpactor/upstream.env
+          set +a
+          if [ -z "$version" ] || [ -z "$UPSTREAM_REF" ]; then
+            echo "Unable to read SideImpactor version or upstream commit." >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "upstream_ref=$UPSTREAM_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build image
+        run: |
+          set -euo pipefail
+          docker build \
+            --platform "${{ matrix.platform }}" \
+            --build-arg "UPSTREAM_REF=${{ steps.metadata.outputs.upstream_ref }}" \
+            --tag "${IMAGE}:${{ steps.metadata.outputs.version }}-${{ matrix.arch }}" \
+            sideimpactor
+
+      - name: Push image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker push "${IMAGE}:${{ steps.metadata.outputs.version }}-${{ matrix.arch }}"
+
+  manifest:
+    name: Publish multi-arch manifest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Read add-on version
+        id: metadata
+        run: |
+          set -euo pipefail
+          version="$(awk '/^version:/{gsub(/"/, "", $2); print $2; exit}' sideimpactor/config.yaml)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish manifest
+        run: |
+          set -euo pipefail
+          docker buildx imagetools create \
+            --tag "${IMAGE}:${{ steps.metadata.outputs.version }}" \
+            --tag "${IMAGE}:latest" \
+            "${IMAGE}:${{ steps.metadata.outputs.version }}-amd64" \
+            "${IMAGE}:${{ steps.metadata.outputs.version }}-aarch64"

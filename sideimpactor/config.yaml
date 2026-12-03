@@ -1,0 +1,25 @@
+name: Side Impactor
+version: "2026.7.29-1"
+slug: sideimpactor
+description: Browser-based IPA signing and installation over WebUSB with a private Apple-only WISP relay
+url: https://github.com/Tabstone/Stone_Addons/tree/main/sideimpactor
+image: ghcr.io/tabstone/stone_addons-sideimpactor
+arch:
+  - amd64
+  - aarch64
+init: false
+map:
+  - addon_config:rw
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: Side Impactor web UI and WISP WebSocket
+webui: http://[HOST]:[PORT:3000]/
+options:
+  TZ: Asia/Shanghai
+  env_vars: []
+schema:
+  TZ: str?
+  env_vars:
+    - name: match(^[A-Za-z_][A-Za-z0-9_]*$)
+      value: str?

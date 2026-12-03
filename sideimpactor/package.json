@@ -1,0 +1,8 @@
+{
+  "name": "stone-addons-sideimpactor",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mercuryworkshop/wisp-js": "0.5.4"
+  }
+}
