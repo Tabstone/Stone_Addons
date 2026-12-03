@@ -28,8 +28,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6.0.2
 
-      - name: Fetch upstream versions from Docker Hub
+      - name: Fetch upstream versions
         id: upstream
+        env:
+          GH_API_TOKEN: ${{ github.token }}
         run: |
           # Poll every Docker Hub page so stable tags are not hidden by newer prerelease tags.
           get_dockerhub_latest() {
@@ -38,14 +40,43 @@ jobs:
             python3 .github/scripts/dockerhub_latest_tag.py "$repo" "$tag_format"
           }
 
+          github_api() {
+            if [ -n "${GH_API_TOKEN:-}" ]; then
+              curl -fsSL -H "Authorization: Bearer ${GH_API_TOKEN}" -H "Accept: application/vnd.github+json" "$1"
+            else
+              curl -fsSL -H "Accept: application/vnd.github+json" "$1"
+            fi
+          }
+
           # GitHub tags (GHCR often requires auth, use repo tags)
           get_github_latest_tag() {
             local repo="$1"
-            curl -fsSL "https://api.github.com/repos/${repo}/tags?per_page=100" | python3 -c "
+            github_api "https://api.github.com/repos/${repo}/tags?per_page=100" | python3 -c "
           import sys, json
           data = json.load(sys.stdin)
           print(data[0]['name'] if data else '')
           " 2>/dev/null || echo ""
+          }
+
+          # GitHub releases with a non-semver tag prefix, for example docker-v1.28.10.
+          get_github_release_tag() {
+            local repo="$1"
+            local prefix="$2"
+            github_api "https://api.github.com/repos/${repo}/releases?per_page=100" | python3 -c "
+          import json, re, sys
+          prefix = sys.argv[1]
+          data = json.load(sys.stdin)
+          pattern = r'^' + re.escape(prefix) + r'v?(\d+)\.(\d+)\.(\d+)$'
+          releases = []
+          for item in data:
+              if item.get('draft') or item.get('prerelease'):
+                  continue
+              tag = str(item.get('tag_name') or '')
+              match = re.match(pattern, tag)
+              if match:
+                  releases.append(((int(match.group(1)), int(match.group(2)), int(match.group(3))), tag))
+          print(max(releases, key=lambda item: item[0])[1] if releases else '')
+          " "${prefix}" 2>/dev/null || echo ""
           }
 
           # Public GHCR packages: use registry tag list, not GitHub Packages API.
@@ -140,6 +171,25 @@ jobs:
           echo "magpie_tag=$MAGPIE_TAG" >> "$GITHUB_OUTPUT"
           echo "magpie=${MAGPIE_TAG#v}" >> "$GITHUB_OUTPUT"
 
+          SIDEIMPACTOR_INFO=$(github_api "https://api.github.com/repos/lbr77/SideImpactor/commits/main" | python3 -c "
+          import datetime, json, sys
+          data = json.load(sys.stdin)
+          stamp = str(data['commit']['committer']['date'])
+          moment = datetime.datetime.strptime(stamp, '%Y-%m-%dT%H:%M:%SZ')
+          print(data['sha'])
+          print(f'{moment.year}.{moment.month}.{moment.day}')
+          " 2>/dev/null || echo "")
+          SIDEIMPACTOR_SHA=$(printf '%s\n' "$SIDEIMPACTOR_INFO" | sed -n '1p')
+          SIDEIMPACTOR_VERSION=$(printf '%s\n' "$SIDEIMPACTOR_INFO" | sed -n '2p')
+          if [ -n "$SIDEIMPACTOR_SHA" ] && [ -n "$SIDEIMPACTOR_VERSION" ]; then
+            echo "sideimpactor_tag=${SIDEIMPACTOR_SHA}" >> "$GITHUB_OUTPUT"
+            echo "sideimpactor=${SIDEIMPACTOR_VERSION}" >> "$GITHUB_OUTPUT"
+          fi
+
+          SIDERELAY_TAG=$(get_github_release_tag "arkemys-consulting/SideRelay" "docker-v")
+          echo "siderelay_tag=$SIDERELAY_TAG" >> "$GITHUB_OUTPUT"
+          echo "siderelay=${SIDERELAY_TAG#docker-v}" >> "$GITHUB_OUTPUT"
+
       - name: Update addon metadata
         id: update
         env:
@@ -169,6 +219,10 @@ jobs:
           SUB2API_TAG: ${{ steps.upstream.outputs.sub2api_tag }}
           MAGPIE_VERSION: ${{ steps.upstream.outputs.magpie }}
           MAGPIE_TAG: ${{ steps.upstream.outputs.magpie_tag }}
+          SIDEIMPACTOR_VERSION: ${{ steps.upstream.outputs.sideimpactor }}
+          SIDEIMPACTOR_TAG: ${{ steps.upstream.outputs.sideimpactor_tag }}
+          SIDERELAY_VERSION: ${{ steps.upstream.outputs.siderelay }}
+          SIDERELAY_TAG: ${{ steps.upstream.outputs.siderelay_tag }}
           BUMP_WRAPPER: ${{ github.event.inputs.bump_wrapper || 'false' }}
           GH_API_TOKEN: ${{ github.token }}
         run: |
@@ -186,7 +240,7 @@ jobs:
           title: "chore: sync upstream addon versions"
           body: |
             ## Summary
-            - sync upstream image versions for all add-ons (source: upstream registries)
+            - sync upstream image, release, and commit versions for all add-ons
             - update wrapper addon versions
             - append changelog entries
 

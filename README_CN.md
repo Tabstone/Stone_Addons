@@ -38,11 +38,15 @@ https://github.com/Tabstone/Stone_Addons
 | Sub2API | `sub2api/` | Sub2API 独立网关封装，依赖外部 PostgreSQL 与 Redis | [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) | [weishaw/sub2api](https://hub.docker.com/r/weishaw/sub2api) |
 | WorkBuddy Manager | `workbuddy-manager/` | 腾讯 CodeBuddy 账号池管理与 OpenAI 兼容网关控制台，持久化 SQLite 数据 | [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager) | [ghcr.io/ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager) |
 | Magpie | `magpie/` | 面向其他机器上编码 Agent 的模型网关与 Web 管理界面 | [yetone/magpie](https://github.com/yetone/magpie) | [ghcr.io/yetone/magpie](https://github.com/yetone/magpie/pkgs/container/magpie) |
+| Side Impactor | `sideimpactor/` | 基于 WebUSB 的浏览器端 IPA 签名与安装页面，内置仅允许 Apple 域名的 WISP 中继 | [lbr77/SideImpactor](https://github.com/lbr77/SideImpactor) | [ghcr.io/tabstone/stone_addons-sideimpactor](https://github.com/Tabstone/Stone_Addons/pkgs/container/stone_addons-sideimpactor) |
+| SideRelay | `siderelay/` | iPhone 与 iPad 应用签名、安装和自动续签门户，持久化数据与密钥 | [arkemys-consulting/SideRelay](https://github.com/arkemys-consulting/SideRelay) | [ghcr.io/tabstone/stone_addons-siderelay](https://github.com/Tabstone/Stone_Addons/pkgs/container/stone_addons-siderelay) |
 
 ## 维护方式
 
 - 每个 add-on 都尽量跟随上游镜像版本，不重写上游业务逻辑。
 - TabS Cleaner 在本仓库内构建，并通过 `.github/workflows/tabs-cleaner-image.yml` 发布到 GHCR，构建架构以它的 `config.yaml` 为准。
-- 仓库级 GitHub Actions 会检查上游镜像版本，并自动同步 `build.yaml`、`config.yaml.version` 与 `CHANGELOG.md`。
+- Side Impactor 从上游 commit 构建，SideRelay 从上游 Docker release 归档封装；二者均由各自的 add-on 镜像工作流发布为 GHCR 预构建镜像。
+- 仓库级 GitHub Actions 会检查上游镜像标签、release 与 commit，并自动同步对应的 add-on 元数据与 `CHANGELOG.md`。
+- SideImpactor 跟踪上游 commit，使用基于日期的包装版本；SideRelay 跟踪 `docker-v*` release，使用“上游版本-包装序号”的版本格式。
 - 同步 workflow 生成 changelog 时会优先补充上游 release 或 tag 链接；如果上游没有发布说明，则降级写入上游项目地址和镜像地址。
 - 具体的使用方式、持久化目录、端口和配置项说明，请查看各 add-on 目录下的 `DOCS.md`。

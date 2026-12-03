@@ -61,14 +61,18 @@ jobs:
           sync_env = sync_steps.get("update", {}).get("env", {})
           upstream_run = sync_steps.get("upstream", {}).get("run", "")
           synced_names = {update.slug for update in updates}
+          all_addon_names = {path.name for path in addon_dirs}
           source_built_names = {
               path.name for path in addon_dirs
               if not (load_yaml(path / "config.yaml") or {}).get("image")
           }
-          if source_built_names != synced_names:
+          if not source_built_names <= synced_names:
               errors.append(
-                  f"Upstream sync registration mismatch: missing={sorted(source_built_names - synced_names)}, "
-                  f"stale={sorted(synced_names - source_built_names)}"
+                  f"Upstream sync registration mismatch: missing={sorted(source_built_names - synced_names)}"
+              )
+          if not synced_names <= all_addon_names:
+              errors.append(
+                  f"Upstream sync registration mismatch: stale={sorted(synced_names - all_addon_names)}"
               )
           if len(synced_names) != len(updates):
               errors.append("Upstream sync contains duplicate add-on registrations")
@@ -79,6 +83,50 @@ jobs:
                   output = re.fullmatch(r"\$\{\{\s*steps\.upstream\.outputs\.(\w+)\s*\}\}", binding)
                   if not output or f"{output.group(1)}=" not in upstream_run:
                       errors.append(f"{update.slug}: {variable} is not wired to an upstream workflow output")
+              addon_config = load_yaml(Path(update.slug) / "config.yaml")
+              if update.built_image and addon_config is not None:
+                  if addon_config.get("image") != update.image:
+                      errors.append(
+                          f"{update.slug}: config.yaml image must match {update.image}"
+                      )
+                  image_workflow_path = Path(f".github/workflows/{update.slug}-image.yml")
+                  if not image_workflow_path.is_file():
+                      errors.append(f"{image_workflow_path}: missing")
+                  else:
+                      image_workflow = load_yaml(image_workflow_path)
+                      workflow_image = (image_workflow or {}).get("env", {}).get("IMAGE")
+                      if workflow_image != update.image:
+                          errors.append(
+                              f"{image_workflow_path}: IMAGE must match {update.image}"
+                          )
+              if update.upstream_file:
+                  upstream_env_path = Path(update.slug) / update.upstream_file
+                  if not upstream_env_path.is_file():
+                      errors.append(f"{upstream_env_path}: missing")
+                  else:
+                      upstream_env = {}
+                      for raw_line in upstream_env_path.read_text(encoding="utf-8").splitlines():
+                          line = raw_line.strip()
+                          if not line or line.startswith("#") or "=" not in line:
+                              continue
+                          key, value = line.split("=", 1)
+                          upstream_env[key.strip()] = value.strip()
+                      for key in ("UPSTREAM_REPO", "UPSTREAM_VERSION"):
+                          if not upstream_env.get(key):
+                              errors.append(f"{upstream_env_path}: {key} must be set")
+                      if update.upstream_repo and upstream_env.get("UPSTREAM_REPO") != update.upstream_repo:
+                          errors.append(
+                              f"{upstream_env_path}: UPSTREAM_REPO must be {update.upstream_repo}"
+                          )
+                      ref_key = "UPSTREAM_REF" if update.track_commit else "UPSTREAM_TAG"
+                      if not upstream_env.get(ref_key):
+                          errors.append(f"{upstream_env_path}: {ref_key} must be set")
+                      elif update.track_commit and not re.fullmatch(r"[0-9a-f]{7,40}", upstream_env[ref_key]):
+                          errors.append(f"{upstream_env_path}: UPSTREAM_REF must be a commit SHA")
+                      elif update.release_prefix and not upstream_env[ref_key].startswith(update.release_prefix):
+                          errors.append(
+                              f"{upstream_env_path}: {ref_key} must start with {update.release_prefix}"
+                          )
 
           for addon_dir in addon_dirs:
               for required_file in (
@@ -92,6 +140,8 @@ jobs:
               config = load_yaml(config_path)
               if build_path.is_file():
                   build = load_yaml(build_path)
+              elif config is not None and config.get("image"):
+                  build = None
               else:
                   errors.append(f"{build_path}: missing build.yaml")
                   build = None
