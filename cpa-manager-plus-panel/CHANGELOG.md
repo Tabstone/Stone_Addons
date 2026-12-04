@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.14.11-1
+
+- Sync upstream image [seakee/cpa-manager-plus:v1.14.11](https://hub.docker.com/r/seakee/cpa-manager-plus).
+- Upstream project: [seakee/CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus).
+- Upstream release: [v1.14.11](https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.11).
+- Upstream changelog summary:
+  - > [English →](https://github.com/seakee/CPA-Manager-Plus/blob/v1.14.11/docs/release-notes/v1.14.11-en.md)
+  - v1.14.11 是 1.x 稳定维护版本，重点修复凭证、Codex 配额与计费、上游连通性和用量统计问题，并补齐安全依赖更新。不包含 v2 架构改造。
+  - **Codex 重置卡（#1258）**：消费前要求明确指定重置卡 ID，避免未指定时由上游随机选择；增加跨标签页并发保护及消费后的状态核对。
+  - **Codex 冷却状态（#1253）**：修复手动刷新配额时残留的冷却状态，完善冷却恢复、身份校验与状态同步，避免将过期状态误用于其他凭证。
+  - **凭证后台刷新（#1261）**：在被动刷新时重新校验凭证状态，减少状态不一致。
+  - **行内编辑（#1262）**：修复凭证行内编辑过程中输入焦点丢失的问题。
+
 ## 1.14.10-1
 
 - Sync upstream image [seakee/cpa-manager-plus:v1.14.10](https://hub.docker.com/r/seakee/cpa-manager-plus).
