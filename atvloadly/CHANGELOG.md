@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.8-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.8.8](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.8.8 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.8.8).
+- Upstream changelog summary:
+  - **device**: Accept on-link LAN addresses outside RFC 1918 &nbsp;-&nbsp; by @rounder-moss[bot] in https://github.com/bitxeno/atvloadly/issues/290...
+  - **install**: Use selected endpoint for AFC preflight &nbsp;-&nbsp; by @YellowNest in https://github.com/bitxeno/atvloadly/issues/291...
+  - > **macOS install**
+  - >
+  - > Homebrew: `brew install --cask bitxeno/tap/atvloadly`
+  - >
+
 ## 0.8.7-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.8.7](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
