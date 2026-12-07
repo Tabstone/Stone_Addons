@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.28-1
+
+- Sync upstream image [weishaw/sub2api:0.2.28](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.28](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.28).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 新增跨平台账号池调度并将 Ollama Cloud 升级为正式独立平台；支持 Codex 请求 zstd 压缩、上游 JSON 请求体 gzip 压缩与 Chat Completions 转 Anthropic 自动提示词缓存，并集中优化大请求体零拷贝处理、WebSocket 续链与并发排队体验。
+  - 跨平台账号池（Composite）：组合分组解除协议族限制，支持将不同协议族的兼容平台账号合入同一候选池按粘性会话与负载均衡跨平台调度，多协议账号优先零转换直连同协议上游，其余自动协议互转
+  - Ollama Cloud 独立平台：新增正式 `ollama_cloud` 平台，支持 Legacy（5h/7d 滚动窗口）与 Credits（月度信用池）双模式、月度信用额度、默认模型列表、自动停调阈值、渠道监控与用量展示，内置专属云端模型定价、`:tag` 模型名二级查价与未配价模型拦截
+  - Codex 请求 zstd 压缩：OpenAI OAuth / Setup Token 账号新增「压缩 Codex 请求（zstd）」开关（默认关闭），开启后对发往 ChatGPT Codex Responses 端点的 HTTP 请求体做 zstd 压缩，降低长对话上行流量
+  - 上游请求体 gzip 压缩：新增 `gateway.upstream_gzip_request_hosts`（环境变量 `GATEWAY_UPSTREAM_GZIP_REQUEST_HOSTS`，默认关闭），支持对指定主机白名单（支持 `*.example.com` 通配）的可重放 JSON 请求体自动做 gzip 压缩
+
 ## 0.2.27-1
 
 - Sync upstream image [weishaw/sub2api:0.2.27](https://hub.docker.com/r/weishaw/sub2api).
