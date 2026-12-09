@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.14.12-1
+
+- Sync upstream image [seakee/cpa-manager-plus:v1.14.12](https://hub.docker.com/r/seakee/cpa-manager-plus).
+- Upstream project: [seakee/CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus).
+- Upstream release: [v1.14.12](https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.12).
+- Upstream changelog summary:
+  - > 31 commits · 135 files changed · +16811 / -866
+  - > **语言**：[English →](https://github.com/seakee/CPA-Manager-Plus/blob/v1.14.12/docs/release-notes/v1.14.12-en.md)
+  - >
+  - > **反馈与交流**：[GitHub Issues](https://github.com/cpamp-hq/cpamp/issues) · [Telegram 交流群](https://t.me/cpa_mp) · [QQ 交流群](https://qm.qq.com/q/p75iBd47Xc) ·...
+  - v1.14.12 是 1.x 稳定维护版本，重点解决大体积用量数据库在监控查询、历史归档清理、模型价格维护和用量归因中的高频稳定性与性能问题，同时加固远程管理密钥编辑体验并刷新全套品牌视觉素材。本版本不包含 v2 架构改造。
+  - **24 小时监控摘要与活跃天数显著提速（#1312）**：将监控摘要的分桶统计与按时区活跃天数计算直接下沉到数据库执行，明显降低大体积用量库查询超时与内存峰值。
+
 ## 1.14.11-1
 
 - Sync upstream image [seakee/cpa-manager-plus:v1.14.11](https://hub.docker.com/r/seakee/cpa-manager-plus).
