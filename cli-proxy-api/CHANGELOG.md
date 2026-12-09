@@ -1,5 +1,18 @@
 # Changelog
 
+## 8.1.19-1
+
+- Sync upstream image [eceasy/cli-proxy-api:v8.1.19](https://hub.docker.com/r/eceasy/cli-proxy-api).
+- Upstream project: [router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI).
+- Upstream release: [v8.1.19](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.19).
+- Upstream changelog summary:
+  - `CLIProxyAPI_<version>_linux_<arch>.tar.gz` is the default Linux build. It supports dynamic library plugins and is built against a GLIBC 2.17 baseline.
+  - `CLIProxyAPI_<version>_linux_<arch>_no-plugin.tar.gz` is the portable Linux build for musl-based or older systems such as OpenWrt. It does not support dynamic library plugins.
+  - `CLIProxyAPI_<version>_freebsd_aarch64_no-plugin.tar.gz` is the FreeBSD arm64 build. It is built without CGO and does not support dynamic library plugins.
+  - fix(examples): restore buildable go.sum for claude-web-search-router plugin (76804cecd)
+  - fix(examples): restore web search router build after rebase (5e9704539)
+  - fix(codex): preserve active websocket turn attempt context on Home stream error invalidation (50c994ce1)
+
 ## 8.1.18-1
 
 - Sync upstream image [eceasy/cli-proxy-api:v8.1.18](https://hub.docker.com/r/eceasy/cli-proxy-api).

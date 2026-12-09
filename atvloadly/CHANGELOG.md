@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.9-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.8.9](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.8.9 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.8.9).
+- Upstream changelog summary:
+  - **account**:
+  - Show App IDs used by each app and the remaining budget &nbsp;-&nbsp; by @veaceslavmafteiaevoluta in https://github.com/bitxeno/atvloadly/issues/302...
+  - Resize App ID dialog, improve mobile layout and add App ID deletion &nbsp;-&nbsp; by @bitxeno [<samp>(84c5c)</samp>](https://github.com/bitxeno/atvloadly/commit/84c5c7f)
+  - **locale**:
+  - Add French (fr) translation &nbsp;-&nbsp; by @FreeFlex3244 in https://github.com/bitxeno/atvloadly/issues/300...
+  - Add Italian (it) translation &nbsp;-&nbsp; by @veaceslavmafteiaevoluta in https://github.com/bitxeno/atvloadly/issues/301...
+
 ## 0.8.8-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.8.8](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).

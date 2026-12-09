@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.12.4-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.4](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.4](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.4).
+- Upstream changelog summary:
+  - **请求日志账号回填在并发下配错、无可用账号的行永远显示「未回填」（#521）**：多条请求前后脚结束时，旧逻辑只按模型与耗时就近匹配，可能把 A 的账号填给 B，被挤掉的那行则一直空着；现在优先按 completion tokens 对号。池里没有可用账号、请求根本没发出去的 503，日志行账号列是 `-`，这类行不再计入「超过 60...
+  - **HTML 页面的条件请求未完全按 304 处理（#520 补充）**：`If-None-Match: *` 这种通配写法此前仍会返回 200 正文，现在与普通 ETag 一样返回 304，浏览器/代理缓存命中更省流量。
+  - **计费请求的设备标识与对话请求不一致（#514）**：账单上报此前没有带上账号固定的 `X-Machine-ID` / `X-Session-ID`，与对话请求用的不是同一套设备指纹；现在两者一致，减少上游把同一账号的请求判成异常设备。
+  - **同账号并发刷新导致整条登录失效（#515）**：refreshToken 是一次性轮换的，同一账号多个刷新来源同时打上游时，后到的必然撞 `12153 invalid_grant: refresh token revoked`，整条链作废只能重新登录。现在同一账号的刷新串行合并，并支持双进程部署下从磁盘采纳已被另一端换新的...
+  - **systemd 独立 journal namespace 下读不到上游日志（#516）**：unit 的 drop-in 配了 `LogNamespace=` 时，日志不在默认 namespace，旧的 `journalctl -u` 查询永远为空，账号回填与任务日志静默失效。现在会先用 `systemctl show -p...
+  - **混元等模型反复声明「有提示词注入」（#522）**：上游服务端注入的身份指令被模型复述进 assistant 回复或思维链后，会随历史回流出站，下一轮又被当成用户要求，形成反复掐架。现在出站时清洗 assistant 正文与思维链里的注入身份句及 `<model_identity>` 标签，换成中性表述；system / user...
+
 ## 2.12.3-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.3](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
