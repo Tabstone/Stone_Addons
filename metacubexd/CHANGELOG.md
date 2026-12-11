@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.280.1-1
+
+- Sync upstream image [ghcr.io/metacubex/metacubexd:v1.280.1](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
+- Upstream project: [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd).
+- Upstream release: [v1.280.1](https://github.com/MetaCubeX/metacubexd/releases/tag/v1.280.1).
+- Upstream changelog summary:
+  - **agent:** invoke System32 bsdtar explicitly for Windows zip extraction ([9841e62](https://github.com/MetaCubeX/metacubexd/commit/9841e627672f693e15b62525874d29f74f62115e))
+
 ## 1.278.1-1
 
 - Sync upstream image [ghcr.io/metacubex/metacubexd:v1.278.1](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
