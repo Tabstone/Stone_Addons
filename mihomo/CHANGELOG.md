@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.19.35-1
+
+- Sync upstream image [metacubex/mihomo:v1.19.35](https://hub.docker.com/r/metacubex/mihomo).
+- Upstream project: [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo).
+- Upstream release: [v1.19.35](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35).
+- Upstream changelog summary:
+  - 02415211 feat: allow disable redir-host mapping in fake-ip mode (#3496) by @i40e
+  - 72214858 feat: allow configuring XHTTP HTTP/2 stream receive window (#3331) by @塵
+  - c7af25ce feat: add WebSocket support to GOST relay (#3507) by @ztywyj
+  - d569d9eb feat: support optional userkey for Snell v6 outbound (#3460) by @CatMsg
+  - 0976eb6a fix: PROCESS-NAME/PROCESS-PATH rules miss when any process exits during the /proc search on Linux by @SoulOriginal
+  - 100ff73a fix: correct msftncsi hostname typo in default fake-ip-filter (#3481) by @Livy Yao
+
 ## 1.19.34-1
 
 - Sync upstream image [metacubex/mihomo:v1.19.34](https://hub.docker.com/r/metacubex/mihomo).
