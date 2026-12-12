@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.12.5-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.5](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.5](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.5).
+- Upstream changelog summary:
+  - **账号备注显示到仪表盘、用量与日志（#528）**：仪表盘卡片、按账号 / 账号+模型用量表、调用日志的账号列与筛选下拉，都会在昵称后显示账号备注；没有备注时显式显示「无备注」，不再需要回账号页对照。
+  - **不支持的内容类型不再轮完整池（#530）**：客户端发来 `input_audio` 等上游不支持的内容 part 时，11101 错误此前会被当成可换号重试，整池轮完后对外返回 503「没有可用账号」。现在首遇即返回 400 并透传上游原文，不换号、不罚号。
+  - **Anthropic / Responses 协议补齐（#527）**：`tool_result.is_error` 会带 `[tool error]` 标记；interleaved thinking 的 content block 不再重叠、signature 不再累积；`content_filter` 映射为 `refusal` /...
+  - **长期未活动账号的弱提示（#523）**：账号超过 7 天没有成功对话时，在账号行显示「长期未活动」提示，并引导用「刷新积分」验证登录态；只做提示，不自动禁用、不额外发请求。
+  - **低配机器更新的资源提示（#526）**：更新器在内存或磁盘余量偏低时明确警告源码构建可能打满磁盘 IO，并建议低峰执行或改用镜像模式；README 补充「部署 1C1G、源码更新建议 2C2G + SSD」。
+  - **官方下载源：** 本项目只在 `ithtelab/workbuddy-manager` 发布。其他来源的 fork / 镜像未获授权、没有本项目签名，无法按官方校验链确认完整性；不要为安装第三方包关闭签名或摘要校验。
+
 ## 2.12.4-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.4](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).

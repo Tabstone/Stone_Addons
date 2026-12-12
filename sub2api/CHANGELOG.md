@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.29-1
+
+- Sync upstream image [weishaw/sub2api:0.2.29](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.29](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.29).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 新增 GPT-6.3 Astra 全链路支持与官方定价，支持 OpenAI API Key 自定义中转按出站 Fast / Ultrafast 档位计费，以及 OpenAI OAuth 自动使用重置卡按 5h / 7d 窗口独立选择触发条件。
+  - GPT-6.3 Astra 模型支持：完整接入 `gpt-6.3-astra`（含日期快照与推理强度后缀），同步 Codex v0.177.3 官方元数据与基础提示词，支持文本/图片/音频输入（订阅与官方 API 启用音频输入）、自动清理不兼容采样参数并拒绝 `none`/`minimal` 推理强度；内置定价（输入 $8/M、输出...
+  - OpenAI API Key 自定义中转档位计费开关：支持在创建、编辑、批量编辑及 CRS 同步中配置「忽略上游 default 档位降级」（默认关闭，仅对自定义中转地址生效）；当 Codex 中转上游回显 `service_tier=default` 时保留出站 Fast / Ultrafast 档位计费（仍接受显式 `flex`...
+  - OpenAI OAuth 自动用卡分窗口触发：自动使用重置卡支持独立勾选「5h 触发」与「7d 触发」窗口（默认双开兼容历史账号，开启时至少保留一项），未勾选窗口到达自动停调阈值时直接走普通停调流程
+  - 分组推理强度上限（`max_reasoning_effort`）覆盖 GPT-6.3 持久推理模式（Codex CLI `disabled` 与公开 Responses API `reasoning.experimental.persistent`）以及会话中途的 `configuration_update` 更新项，在...
+
 ## 0.2.28-1
 
 - Sync upstream image [weishaw/sub2api:0.2.28](https://hub.docker.com/r/weishaw/sub2api).
