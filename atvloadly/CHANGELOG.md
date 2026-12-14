@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.0](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.9.0 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.9.0).
+- Upstream changelog summary:
+  - **account**:
+  - Add custom nicknames for Apple ID accounts &nbsp;-&nbsp; by @veaceslavmafteiaevoluta in https://github.com/bitxeno/atvloadly/issues/305...
+  - Warn that deleting an App ID only frees a slot on paid accounts &nbsp;-&nbsp; by @bitxeno [<samp>(cbbb3)</samp>](https://github.com/bitxeno/atvloadly/commit/cbbb3d1)
+  - **i18n**:
+  - Add Arabic localization &nbsp;-&nbsp; by @A-AL-ANAZI in https://github.com/bitxeno/atvloadly/issues/309 [<samp>(a4546)</samp>](https://github.com/bitxeno/atvloadly/commit/a454658)
+  - Improve Avahi discovery cancellation and reconnection lifecycle &nbsp;-&nbsp; by @YellowNest in https://github.com/bitxeno/atvloadly/issues/303...
+
 ## 0.8.9-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.8.9](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).

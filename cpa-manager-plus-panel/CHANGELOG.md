@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.14.13-1
+
+- Sync upstream image [seakee/cpa-manager-plus:v1.14.13](https://hub.docker.com/r/seakee/cpa-manager-plus).
+- Upstream project: [seakee/CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus).
+- Upstream release: [v1.14.13](https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.13).
+- Upstream changelog summary:
+  - > **语言**：[English →](https://github.com/seakee/CPA-Manager-Plus/blob/v1.14.13/docs/release-notes/v1.14.13-en.md)
+  - >
+  - > **反馈与交流**：[GitHub Issues](https://github.com/cpamp-hq/cpamp/issues) · [Telegram 交流群](https://t.me/cpa_mp) · [QQ 交流群](https://qm.qq.com/q/p75iBd47Xc) ·...
+  - v1.14.13 是 1.x 稳定维护版本，重点修复大体积用量库下的价格保存与采集可靠性问题，提升 Codex 巡检和 Antigravity 模型统计准确性，并加固发布基础设施。本版本不包含 v2 架构变更。
+  - **修复大库模型价格保存及同步超时（#1352 / #1353）**：为完整历史场景下的历史用量证明及汇总版本更新设置明确工作量上限。无法在预算内证明可安全原地更新时，提交价格并交由现有后台重建流程处理，避免在写事务内进行无界扫描。保留已归档历史的原有安全限制。
+  - **增强 Collector 写入可靠性（#1332 A / #1337）**：SQLite 写入竞争、可恢复持久化失败或采集任务切换时，保留待处理批次并优先完成持久化后再继续拉取；补充待处理批次、重试与异常提交诊断及有界退出处理。此机制为进程内保护，不承诺进程崩溃后恢复内存中的数据，也不包含 #1332 的长期 Projection / FTS...
+
 ## 1.14.12-1
 
 - Sync upstream image [seakee/cpa-manager-plus:v1.14.12](https://hub.docker.com/r/seakee/cpa-manager-plus).
