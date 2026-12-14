@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.280.2-1
+
+- Sync upstream image [ghcr.io/metacubex/metacubexd:v1.280.2](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
+- Upstream project: [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd).
+- Upstream release: [v1.280.2](https://github.com/MetaCubeX/metacubexd/releases/tag/v1.280.2).
+- Upstream changelog summary:
+  - **ui:** compare pre-release identifiers in ASCII order ([#2309](https://github.com/MetaCubeX/metacubexd/issues/2309))...
+
 ## 1.280.1-1
 
 - Sync upstream image [ghcr.io/metacubex/metacubexd:v1.280.1](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
