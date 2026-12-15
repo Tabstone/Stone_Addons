@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.14.14-1
+
+- Sync upstream image [seakee/cpa-manager-plus:v1.14.14](https://hub.docker.com/r/seakee/cpa-manager-plus).
+- Upstream project: [seakee/CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus).
+- Upstream release: [v1.14.14](https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.14).
+- Upstream changelog summary:
+  - > 11 commits · 23 files changed · +9144 / -163
+  - > **语言**：[English →](https://github.com/seakee/CPA-Manager-Plus/blob/v1.14.14/docs/release-notes/v1.14.14-en.md)
+  - >
+  - > **反馈与交流**：[GitHub Issues](https://github.com/cpamp-hq/cpamp/issues) · [Telegram 交流群](https://t.me/cpa_mp) · [QQ 交流群](https://qm.qq.com/q/p75iBd47Xc)
+  - v1.14.14 是 1.x 稳定维护版本，重点规范管理代理、凭据变更与配置保存接口的请求校验和请求体大小上限，并为管理面板默认增加防搜索引擎抓取配置。本版本不包含 v2 架构变更。
+  - **规范化代理请求路径与方法校验**：统一在管理代理、模型列表与插件代理入口校验规范请求路径与允许的 HTTP 方法，收敛协议头、信息态响应与尾部头转发处理，并对连续失败的调用方鉴权请求进行频次控制。
+
 ## 1.14.13-1
 
 - Sync upstream image [seakee/cpa-manager-plus:v1.14.13](https://hub.docker.com/r/seakee/cpa-manager-plus).
