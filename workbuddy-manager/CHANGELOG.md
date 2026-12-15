@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.12.6-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.6](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.6](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.6).
+- Upstream changelog summary:
+  - **按 key 查询用量明细（#531）**：新增 `GET /api/keys/{id}/usage`，直接返回单把密钥的额度、已用与剩余（`remaining_credit` / `remaining_tokens` / `daily_remaining_tokens`），不必再拉全量密钥列表；`GET /api/logs` 支持 `from` /...
+  - **资源点包被算进积分余额（#534）**：账单里的「Buddy AI体验版资源点包」（`CapacityUnit=point`，15000）被当作对话积分累加，面板余额比实际多 15000。现在只统计 `CapacityUnit=credits` 的套餐（字段缺失按 credits 兼容），到期列表也同步过滤。
+  - **`socks5://` 被当成 `socks5h://` 远端解析 DNS（#503）**：线路上填 `socks5://` 时，网关之前把域名交给 SOCKS5 代理解析，代理远端 DNS 不可用时 curl 能通、网关却失败。现在 `socks5://` 在本机解析目标 IP 后再交给代理，`socks5h://` 才远端解析；TLS 的...
+  - **可关闭稳定设备头做 A/B（#516）**：上游配置新增 `upstream.device_headers`（默认 `hub`；设为 `off` 时不再注入 `X-Machine-ID` / `X-Session-ID`，也可用 `WB2A_DEVICE_HEADERS=off`），用于排查设备头是否与上游批量作废相关。
+  - **官方下载源：** 本项目只在 `ithtelab/workbuddy-manager` 发布。其他来源的 fork / 镜像未获授权、没有本项目签名，无法按官方校验链确认完整性；不要为安装第三方包关闭签名或摘要校验。
+
 ## 2.12.5-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.5](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
