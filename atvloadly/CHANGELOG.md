@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.1-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.1](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.9.1 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.9.1).
+- Upstream changelog summary:
+  - **activity**:
+  - Add paginated install history viewer &nbsp;-&nbsp; by @m4d4g4sk4r and **Claude Opus 5.5** in https://github.com/bitxeno/atvloadly/issues/315...
+  - **app**:
+  - Add app data backup and restore &nbsp;-&nbsp; by @bitxeno in https://github.com/bitxeno/atvloadly/issues/324...
+  - **locale**:
+  - Add German (de) translation &nbsp;-&nbsp; by @MrDoZo and **Claude Opus 5.5** in https://github.com/bitxeno/atvloadly/issues/322...
+
 ## 0.9.0-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.0](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.12.7-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.7](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.7](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.7).
+- Upstream changelog summary:
+  - **裸模型名跨域负载均衡（PR #536）**：新增「设置 → 上游 → 并发与熔断 → 跨域负载均衡」，支持 `off`（默认，裸模型名只走国内版）/ `merge`（国内与国际同名模型合池按权重均衡）/ `cn_first`（国内优先，国内全忙或冷却时溢出国际版）。显式 `cn:` / `global:` 前缀或 API...
+  - **国际版积分只显示 100（#535）**：上一版过滤资源点包时只认复数 `credits`，但国际版 Bonus Pack 的单位是单数 `credit`，导致 27 个奖励包被全部丢弃。现在面板与上游同时接受 `credit` / `credits`，仍排除 `point` 资源点包。
+  - **systemd 模式账号回填恒为空（#539）**：`journalctl -o short-iso-precise` 实际输出带主机名字段，旧正则匹配不上；现在兼容带/不带主机名两种格式。若 unit 把 stdout/stderr 重定向到文件，systemd 模式也会优先读取该文件，不再只依赖 journal。诊断提示里的环境变量改为...
+  - **权限正确仍报数据库 disk I/O error（#538）**：部分文件系统（SMB/NFS、部分虚拟化盘）不支持 SQLite WAL，`PRAGMA journal_mode=WAL` 会直接失败。现在自动降级为 DELETE journal 模式继续启动，并在错误说明里提示改用本地盘或命名卷。
+  - **官方下载源：** 本项目只在 `ithtelab/workbuddy-manager` 发布。其他来源的 fork / 镜像未获授权、没有本项目签名，无法按官方校验链确认完整性；不要为安装第三方包关闭签名或摘要校验。
+
 ## 2.12.6-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.6](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
