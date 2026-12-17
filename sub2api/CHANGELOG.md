@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.30-1
+
+- Sync upstream image [weishaw/sub2api:0.2.30](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.30](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.30).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 新增 `/v1/files` 端点以适配 OpenAI OAuth `video_read` 工具桥接能力，优化 GPT-6.2/6.3 Codex 提示词缓存与模型目录支持，并修复了 Anthropic 非流式断连计费、WebSocket 稳定性及多平台限流等一批问题。
+  - `/v1/files` 端点与 `video_read` 工具桥接：为直连 OpenAI OAuth 账号新增内存 MP4 暂存接口（`POST /v1/files`、`DELETE /v1/files/:file_id`，不落盘/不写 Redis）与非流式 `/v1/responses` 服务端 `video_read`...
+  - OpenAI OAuth `/v1/models` 目录增强：固定与发现的 OpenAI 模型列表为 OAuth 账号补充本地支持的图片生成模型（含已配置映射别名），并透传 `context_window` 与 `max_context_window` 字段
+  - 组合分组 API Key 导入 CC Switch 支持选择客户端：组合分组（Composite）Key 一键导入 CC Switch 时可选择 Claude Code、Codex（HTTP）或 Gemini CLI 配置
+  - GPT-6.2/6.3 经 Codex OAuth 转发时，将 `input` 中的 `system` 消息原地转为 `developer` 角色，并在缺失 `instructions` 时把合成默认提示词注入为可缓存的 `developer` 前缀（同时保持靠前的 `additional_tools` 与 `configuration_update`...
+
 ## 0.2.29-1
 
 - Sync upstream image [weishaw/sub2api:0.2.29](https://hub.docker.com/r/weishaw/sub2api).
