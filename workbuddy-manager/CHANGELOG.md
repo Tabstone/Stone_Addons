@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.12.8-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.8](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.8](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.8).
+- Upstream changelog summary:
+  - **调用日志的账号列一直为空（#542，PR #543）**：用仅限国内版的密钥调用不带前缀的模型时，账号现在可以正常回填。国内版和国际版有同名模型时，优先匹配明确标注版本的请求。重复读取同一条「未选出账号」日志也不会再把相邻请求误标为无账号。
+  - **工具调用后续分片的空 id 覆盖有效 call_id（#547）**：流式工具调用首片已有有效 id/name 时，后续空 id 分片不会再把 call_id 清空；首片缺失或空白 id 会补成 `call_wb_…`，缺失 type 补 `function`，首片无 name 时允许后续分片补上工具名。面板 Responses...
+  - **双容器部署的数据库报错提示（#538）**：使用 `docker-compose.full.yml` 时，两个容器需要共享宿主机目录，不能改用命名卷。若仍报 `disk I/O error`，启动提示会说明如何检查挂载、备份数据并迁移到本地盘。
+  - **官方下载源：** 本项目只在 `ithtelab/workbuddy-manager` 发布。其他来源的 fork / 镜像未获授权、没有本项目签名，无法按官方校验链确认完整性；不要为安装第三方包关闭签名或摘要校验。
+
 ## 2.12.7-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.7](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
