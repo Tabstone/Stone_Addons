@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.2-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.2](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.9.2 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.9.2).
+- Upstream changelog summary:
+  - **server**: Expose --listen-addr flag and LISTEN_ADDR env var &nbsp;-&nbsp; by @maxexcloo in https://github.com/bitxeno/atvloadly/issues/329...
+  - **install**: Unify temporary files under work_dir/tmp &nbsp;-&nbsp; by @rounder-moss[bot] in https://github.com/bitxeno/atvloadly/issues/328...
+  - **plumesign**: Bump to v2.7.1-patch.19 for fail early when device is registered as iPod &nbsp;-&nbsp; by @bitxeno...
+  - **docker**: Bind compose data volume to ./data &nbsp;-&nbsp; by @bitxeno [<samp>(cae11)</samp>](https://github.com/bitxeno/atvloadly/commit/cae1148)
+  - > **macOS install**
+  - >
+
 ## 0.9.1-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.1](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).

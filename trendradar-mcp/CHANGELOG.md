@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.0.0-1
+
+- Sync upstream image [wantcat/trendradar-mcp:5.0.0](https://hub.docker.com/r/wantcat/trendradar-mcp).
+- Upstream project: [sansan0/TrendRadar](https://github.com/sansan0/TrendRadar).
+- Upstream tag: [v5.0.0](https://github.com/sansan0/TrendRadar/tree/v5.0.0).
+
 ## 4.2.0-1
 
 - Sync upstream image [wantcat/trendradar-mcp:4.2.0](https://hub.docker.com/r/wantcat/trendradar-mcp).
