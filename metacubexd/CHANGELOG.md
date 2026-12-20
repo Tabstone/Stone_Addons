@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.280.3-1
+
+- Sync upstream image [ghcr.io/metacubex/metacubexd:v1.280.3](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
+- Upstream project: [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd).
+- Upstream release: [v1.280.3](https://github.com/MetaCubeX/metacubexd/releases/tag/v1.280.3).
+- Upstream changelog summary:
+  - **desktop:** restore Overview and Connections when the TUN helper owns Mihomo ([#2315](https://github.com/MetaCubeX/metacubexd/issues/2315))...
+
 ## 1.280.2-1
 
 - Sync upstream image [ghcr.io/metacubex/metacubexd:v1.280.2](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
