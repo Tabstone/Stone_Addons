@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.31-1
+
+- Sync upstream image [weishaw/sub2api:0.2.31](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.31](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.31).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 新增进程级零依赖蓝绿热升级与无损重载，支持 Gemini Nano Banana 3（含 8K 定价与 Interactions API），并补齐 OpenAI / Claude Safeguard 同口径风控审计与 OpenAI API Key `video_read` 中继。
+  - 进程级蓝绿热升级与无损重载：Unix 平台内置 Supervisor + Socket FD 继承，零外部代理依赖支持热更新/热重启与 `SIGUSR2` / `systemd reload` 平滑排空长连接，新增优雅停机与热重载超时等配置项
+  - Gemini Nano Banana 3 与 Interactions API：新增 `POST /v1beta/interactions` 代理；内置 `gemini-nano-banana-3` 默认定价与 SVG/多层图片产出计数；分组图片定价新增 8K 档位
+  - 上游风控审计与 Claude Safeguard 治理：统一识别 OpenAI 安全拒绝与 Claude / Bedrock Safeguard 并留存脱敏 Prompt 与上游拦截详情，支持同口径会话屏蔽与风控页筛选
+  - OpenAI API Key `video_read` 中继与动态预检：API Key 账号支持账号级显式开启 `video_read` 中继；OAuth 账号新增能力动态预检，混合号池遇不支持账号自动无损切号
+
 ## 0.2.30-1
 
 - Sync upstream image [weishaw/sub2api:0.2.30](https://hub.docker.com/r/weishaw/sub2api).
