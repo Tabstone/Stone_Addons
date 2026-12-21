@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.280.4-1
+
+- Sync upstream image [ghcr.io/metacubex/metacubexd:v1.280.4](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
+- Upstream project: [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd).
+- Upstream release: [v1.280.4](https://github.com/MetaCubeX/metacubexd/releases/tag/v1.280.4).
+- Upstream changelog summary:
+  - **ui:** hide unset rule statistics timestamps ([#2317](https://github.com/MetaCubeX/metacubexd/issues/2317))...
+
 ## 1.280.3-1
 
 - Sync upstream image [ghcr.io/metacubex/metacubexd:v1.280.3](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
