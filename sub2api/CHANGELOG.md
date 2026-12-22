@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.32-1
+
+- Sync upstream image [weishaw/sub2api:0.2.32](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.32](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.32).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 新增 Claude Opus 5.6 / Sonnet 5.6 模型与定价支持（含 Bedrock 全球推理配置），支持组合分组无可用账号时自定义错误响应，并补齐 Kimi、智谱与 MiniMax 模型目录及兜底计费。
+  - Claude 5.6 模型支持：新增 Claude Opus 5.6 与 Sonnet 5.6 模型、定价（含 1M 上下文、adaptive thinking、`output_config.effort` 与 Opus Fast 2× 倍率）、Bedrock 全球推理配置及前端模型预设
+  - 组合分组选号失败自定义错误：支持在错误透传规则中通过关键词 `composite_no_available_accounts`，按平台改写组合分组无可用账号时的 503 状态码与提示文案
+  - 补齐 Kimi（K3.1 Pro / K3 / K2.7 Code 等）、智谱（GLM-4.5V / 4.6V / 5.3-FlashX / 5.4 等）与 MiniMax（M4 / M4-Highspeed）模型列表与兜底定价
+  - 适配 MiniMax 国内站（`api.minimax.cn`）新版 M Plan 额度查询与已用百分比解析，默认上游白名单补充 `api.minimax.cn`
+
 ## 0.2.31-1
 
 - Sync upstream image [weishaw/sub2api:0.2.31](https://hub.docker.com/r/weishaw/sub2api).

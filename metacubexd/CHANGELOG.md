@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.281.1-1
+
+- Sync upstream image [ghcr.io/metacubex/metacubexd:v1.281.1](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
+- Upstream project: [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd).
+- Upstream release: [v1.281.1](https://github.com/MetaCubeX/metacubexd/releases/tag/v1.281.1).
+- Upstream changelog summary:
+  - **ui:** activate dashboard cache before reloading after upgrade ([#2325](https://github.com/MetaCubeX/metacubexd/issues/2325))...
+
 ## 1.280.4-1
 
 - Sync upstream image [ghcr.io/metacubex/metacubexd:v1.280.4](https://github.com/MetaCubeX/metacubexd/pkgs/container/metacubexd).
