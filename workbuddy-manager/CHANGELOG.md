@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.12.9-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.9](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.9](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.9).
+- Upstream changelog summary:
+  - **批量管理账号（#553）**：账号管理页新增勾选功能，管理员可以勾选多个账号后一键批量停用、批量启用或批量删除；批量操作逐个账号执行，部分失败时会列出失败项，不会因为一个账号出错而中断整批。
+  - **「需重登」更容易误报、恢复后不消失（#546）**：积分查询返回 401 时，若账号令牌在本地已经过有效期，不再把这种尚未续期导致的预期失败算成「登录态被上游作废」（此时列表会如实显示「已过期」）。「刷新...
+  - **Docker 编排下请求日志的账号列一直为空（#548）**：`docker-compose.full.yml` 默认不挂 `docker.sock`，账号回填读不到上游日志，诊断提示还建议改 `WB2API_MODE=native` / `systemd`（容器部署里做不到）。现在 `docker-compose.full.yml` 与...
+  - **更新失败后界面不再误报「上游已更新」（#526）**：从源码更新上游时，若容器重建失败、被跳过或没能换成新容器，界面会继续提示「随包上游与本机不一致」，而不是显示已同步；按提示的原因处理完重试即可，重试时会重新构建容器。
+  - **低配机的更新提示更准（#526）**：构建前除了看可用内存与磁盘余量，还会看当前磁盘的 IO 等待占比。内存不紧张、磁盘却已经被读写占满的机器（1.7G 内存 / 普通云盘上的常见情形）现在也会收到提醒，建议改到低峰期执行或改用镜像模式更新。
+  - **升级后浏览器仍命中 304 旧 HTML、旧 chunk 404 白屏（#554）**：HTML 的 ETag 之前按 `mtime+size` 生成，发布包 mtime 归零且每次升级 HTML 字节数相同，新旧 ETag 完全一样；现在改用内容哈希，并去掉不可信的 1970 `Last-Modified`，内容变化必定拿到新页面。
+
 ## 2.12.8-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.8](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
