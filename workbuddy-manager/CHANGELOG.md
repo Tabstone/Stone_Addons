@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.12.10-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.10](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.10](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.10).
+- Upstream changelog summary:
+  - **国际版每日签到**：国际版（workbuddy.ai）账号现在和国内版一样支持单账号签到、全部签到、添加账号后自动签到，以及面板 / 上游的每日定时签到。签到接口为 `POST /v2/billing/meter/daily-checkin`，每次成功可获得 25 积分；国际版仍不支持猫猫旅行、开学季、夜猫与活动补偿。
+  - **国际版账号自动初始化与 14017 冷却自愈**：新导入或登录的国际版账号会自动完成地区检测、注册激活与一次性 trial 领取；后台定期巡检因 14017（试用未激活）冷却的国际版账号并自动重试，成功后清理冷却。设置 `WB_GLOBAL_AUTO_INIT=0` 可关闭自动检测与后台巡检，手动初始化入口仍然可用。
+  - **WorkBuddy 桌面端账号切换**：账号管理页新增桌面端切换按钮，可把账号池中的账号写入本机 WorkBuddy 桌面端登录态并尝试自动重载，也支持切回切换前的原账号。默认关闭；Docker 部署需按 `.env.example` 配置...
+  - **国际版签到的设备指纹一致性**：国际版签到统一使用与抓包成套的 `5.12.5` 客户端版本、Chrome 与 Electron 运行时段，不再出现旧版本号搭配新内核的混搭。账号未配置真实 `X-Device-Token` 时，签到会自动携带与聊天、查积分相同的稳定设备标识，不再出现「聊天有设备、签到没设备」的割裂状态。
+  - **批量签到改为逐号错峰**：手动与定时的「全部签到」不再一次并发多个账号，默认相邻两个真实请求随机间隔 `5–15` 秒，可用 `WB_CHECKIN_DELAY_MIN_SECONDS` / `WB_CHECKIN_DELAY_MAX_SECONDS` 调整（仅测试建议设为 `0`）。批量请求的前端等待上限同步延长到 30 分钟。
+  - **批量签到跳过已禁用或失效的账号**：系统禁用、手动停用、登录态失效或令牌过期的账号不再发送签到请求，也不会计入成功/失败分母；单账号签到同样会明确提示原因。批量结果会单独统计跳过的不可用账号。
+
 ## 2.12.9-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.9](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
