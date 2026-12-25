@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.19.36-1
+
+- Sync upstream image [metacubex/mihomo:v1.19.36](https://hub.docker.com/r/metacubex/mihomo).
+- Upstream project: [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo).
+- Upstream release: [v1.19.36](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36).
+- Upstream changelog summary:
+  - 148bb6b3 feat: add sudoku v2 (tsudoku) support (#3643) by @saba-futai
+  - 1c0a2ef6 feat: support `advertise-tags` for Tailscale outbound (#3632) by @ppanphper
+  - 3324a289 feat: add Naive UoT support by @wwqgtxx
+  - 4cd419e2 feat: add Naive outbound support by @wwqgtxx
+  - 60d43709 feat: add Naive inbound support by @wwqgtxx
+  - fb87c1a2 feat: add `mihomo yq` subcommand for the official binary by @wwqgtxx
+
 ## 1.19.35-1
 
 - Sync upstream image [metacubex/mihomo:v1.19.35](https://hub.docker.com/r/metacubex/mihomo).

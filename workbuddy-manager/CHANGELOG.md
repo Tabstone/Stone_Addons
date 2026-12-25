@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.12.12-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.12](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.12](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.12).
+- Upstream changelog summary:
+  - **媒体生成 token 用量重复计算**：上游只返回 `input_tokens` 与 `total_tokens` 时，输出 token 按 `total - input` 计算，不再把输入 token 重复计入密钥总额度和每日额度。
+  - **视频任务后台对账轮转**：每轮按上次对账时间轮流取未结算任务与占槽，长期处于排队中的任务不再占住每轮名额，后续已完成的任务能够及时结算。
+  - **工具搜索接口错误码兼容**：`/v1/tools/search` 对非法 JSON 与非对象 JSON 仍返回 `error.code = "invalid_body"`，保持原有客户端兼容性。
+  - **官方下载源：** 本项目只在 `ithtelab/workbuddy-manager` 发布。其他来源的 fork / 镜像未获授权、没有本项目签名，无法按官方校验链确认完整性；不要为安装第三方包关闭签名或摘要校验。
+
 ## 2.12.10-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.10](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
