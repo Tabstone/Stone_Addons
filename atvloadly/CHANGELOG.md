@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.5-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.5](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.9.5 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.9.5).
+- Upstream changelog summary:
+  - **login**: Delete invalid anisette data on -29004 &nbsp;-&nbsp; by @bitxeno [<samp>(5394f)</samp>](https://github.com/bitxeno/atvloadly/commit/5394fa4)
+  - **plumesign**: Bump to v2.7.1-patch.23 for fix -20970 error &nbsp;-&nbsp; by @bitxeno [<samp>(b9b03)</samp>](https://github.com/bitxeno/atvloadly/commit/b9b03f4)
+  - > **macOS install**
+  - >
+  - > Homebrew: `brew install --cask bitxeno/tap/atvloadly`
+  - >
+
 ## 0.9.3-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.3](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
