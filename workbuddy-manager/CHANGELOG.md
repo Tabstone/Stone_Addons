@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.12.13-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.13](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.12.13](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.12.13).
+- Upstream changelog summary:
+  - **字符串 `stop` 参数兼容与不可重试参数错误快速返回（#577）**：OpenAI 兼容客户端把 `stop` 传成单个字符串时，网关会自动转成数组发给上游，空字符串会被忽略；上游明确返回 `retry_policy.retry=false` 的参数错误时，直接返回 400 并保留上游原文，不再轮转整个账号池后报 503。
+  - **官方下载源：** 本项目只在 `ithtelab/workbuddy-manager` 发布。其他来源的 fork / 镜像未获授权、没有本项目签名，无法按官方校验链确认完整性；不要为安装第三方包关闭签名或摘要校验。
+
 ## 2.12.12-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.12](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
