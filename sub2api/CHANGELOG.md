@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.33-1
+
+- Sync upstream image [weishaw/sub2api:0.2.33](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.33](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.33).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 统一非生图上游安全拒绝的自动封号策略并补齐模型层拒答识别，新增 Gemini 原生联网搜索按次计费、多域名密码重置白名单与 Chat `reasoning_details` 透传 Claude 签名思考块，并修复流式断流切号、多协议转换与计费等多项问题。
+  - 上游安全拒绝统一封号策略：非生图 OpenAI 安全拒绝统一纳入自动封号计次（生图安全拒绝保持仅留证），补齐 OpenAI 模型层 `refusal` 与 Claude / Bedrock 护栏分类识别
+  - Gemini 联网搜索按次计费：支持按分组配置 Gemini 3+ 原生文本请求的 Google Search（`webSearchQueries`）查询单价并叠加计费
+  - 多域名密码重置白名单：新增 `frontend_url_allowlist` 配置与系统设置，按校验后的请求来源域名生成密码重置邮件链接
+  - Chat 透传 Claude 签名思考块：`/v1/chat/completions` 转发至 Anthropic 时通过 `reasoning_details` 往返携带签名 `thinking` / `redacted_thinking` 块，签名失效自动剥离重试
+
 ## 0.2.32-1
 
 - Sync upstream image [weishaw/sub2api:0.2.32](https://hub.docker.com/r/weishaw/sub2api).
