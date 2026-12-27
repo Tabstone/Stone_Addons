@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.6-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.6](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.9.6 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.9.6).
+- Upstream changelog summary:
+  - **login**: Disable the 2FA dialog after a failed login &nbsp;-&nbsp; by @MrAlexJRoberts and **Alex Roberts** in https://github.com/bitxeno/atvloadly/issues/375...
+  - **notify**: Use the custom name of an app that failed &nbsp;-&nbsp; by @MrAlexJRoberts and **Alex Roberts** in https://github.com/bitxeno/atvloadly/issues/377...
+  - **plumesign**: Bump to v2.7.1-patch.24 for Apple login -29004 &nbsp;-&nbsp; by @bitxeno [<samp>(3fd4a)</samp>](https://github.com/bitxeno/atvloadly/commit/3fd4a7a)
+  - **settings**: Keep a symlinked settings.json &nbsp;-&nbsp; by @MrAlexJRoberts in https://github.com/bitxeno/atvloadly/issues/376...
+  - **web**: Load languages on demand &nbsp;-&nbsp; by @MrAlexJRoberts in https://github.com/bitxeno/atvloadly/issues/365...
+  - > **macOS install**
+
 ## 0.9.5-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.5](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).

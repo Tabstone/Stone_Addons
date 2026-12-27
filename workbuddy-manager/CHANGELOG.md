@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.13.2-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.13.2](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.13.2](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.13.2).
+- Upstream changelog summary:
+  - **请同步更新上游**。Docker 用户请同时更新管理端和 workbuddy2api，使用全套 Compose 时拉取两份镜像并重建容器。若旧版保存的线路仍未生效，请确认上游挂载了正确的配置文件，再重启一次上游容器。
+  - **自管上游与 OpenRC**。从旧版升级时仍会先运行旧更新脚本。自行维护上游的用户请在旧更新器的环境中设置 `WB_SYNC_UPSTREAM=0`，选择「仅更新管理端」，再按原部署方式更新上游。若日志确认新版文件已就位，仅最后一步提示 `systemctl 返回 127`，请在宿主机执行 `rc-service workbuddy-manager...
+  - **手机上的线路设置**。重新排版了添加和编辑线路的弹窗。权重可直接输入或用加减按钮调整，停用时会提示对已绑定账号的影响。窄屏上可以直接看到线路操作和每个模型的完整价目。
+  - **代理密码**。编辑和批量导入线路时，换成无需认证的地址会清除原来的凭据。仅在地址中明确保留 `***` 时沿用已保存的密码。输入地址后移开焦点，面板会遮住密码。
+  - **代理线路**。修复 Docker 单独挂载 `config.json` 时，保存线路后上游仍读旧配置、绑定账号持续报 503 的问题。检测到单文件挂载且具备权限时，面板会合并连续改动并重启上游。挂载整个配置目录时继续自动热加载。无法自动处理时，面板会提示如何操作。
+  - **线路开关与分配**。新建线路时设置的权重和启用状态现在会保留。停用的线路不参与自动选择，明确绑定到它的请求会失败。自动分配只选择当前分组中未停用、未绑定的账号，保留已有绑定和直连选择。独立签到和余额查询工具也能读取带权重的线路。
+
 ## 2.12.13-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.12.13](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
