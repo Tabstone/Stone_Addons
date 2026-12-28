@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.15.0-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.15.0](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.15.0](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.15.0).
+- Upstream changelog summary:
+  - **请同时更新面板和 workbuddy2api**。Docker 用户请更新两份镜像并重建容器，Windows 用户请用新版安装包覆盖安装。有多个上游实例时请逐个更新。升级前请备份账号目录、配置和面板数据。
+  - **个人积分直接使用新版汇总接口**。需要时再查付费与免费套餐的到期明细。企业账号查询企业额度。接口不支持、回执缺项或套餐对不上时会提示查询失败，保留积分保护会暂停放行，不再切回旧接口重试。
+  - **活动脚本需要同步更新**。旧脚本和失效的镜像缓存不会再执行。已配置的线路无法沿用时，脚本会跳过该账号。旅行任务只处理已在官方服务开通并完成领养的国内版个人账号，不再自动同意协议或领养。
+  - 手动运行完整任务前需要明确确认，单次运行不会开启定时计划。已停用的分组不执行计划。校园活动脚本请改用启用中的账号文件，已停用单独传入 `--token` 的方式。
+  - **关闭国际版时保留原始归属**。国际账号显示「版本不可用」，暂停接单、探测、续期和活动。恢复后沿用原有的手动停用与冷却记录。请通过服务配置指定请求地址，账号 `domain` 只填写域名。
+  - Linux 面板新建的账号文件默认权限调整为 `0640`，不再允许其他用户读取。请确认共享目录支持文件锁，面板和上游最好使用同一服务用户。已有账号文件保留原权限。
+
 ## 2.13.2-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.13.2](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
