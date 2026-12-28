@@ -1,5 +1,18 @@
 # Changelog
 
+## 8.1.39-1
+
+- Sync upstream image [eceasy/cli-proxy-api:v8.1.39](https://hub.docker.com/r/eceasy/cli-proxy-api).
+- Upstream project: [router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI).
+- Upstream release: [v8.1.39](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.39).
+- Upstream changelog summary:
+  - `CLIProxyAPI_<version>_linux_<arch>.tar.gz` is the default Linux build. It supports dynamic library plugins and is built against a GLIBC 2.17 baseline.
+  - `CLIProxyAPI_<version>_linux_<arch>_no-plugin.tar.gz` is the portable Linux build for musl-based or older systems such as OpenWrt. It does not support dynamic library plugins.
+  - `CLIProxyAPI_<version>_freebsd_aarch64_no-plugin.tar.gz` is the FreeBSD arm64 build. It is built without CGO and does not support dynamic library plugins.
+  - fix(auth): back off proportionally when proactive refreshes cannot extend token expiry (91168178b)
+  - perf(translator): cache Antigravity stream tool-name maps once per stream (187a335d3)
+  - fix(responses): close stale WS session and keep plugin prewarm local on HTTP fallback (cee201df9)
+
 ## 8.1.38-1
 
 - Sync upstream image [eceasy/cli-proxy-api:v8.1.38](https://hub.docker.com/r/eceasy/cli-proxy-api).
