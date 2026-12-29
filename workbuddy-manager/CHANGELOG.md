@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.18.0-1
+
+- Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.18.0](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
+- Upstream project: [ithtelab/workbuddy-manager](https://github.com/ithtelab/workbuddy-manager).
+- Upstream release: [v2.18.0](https://github.com/ithtelab/workbuddy-manager/releases/tag/v2.18.0).
+- Upstream changelog summary:
+  - **请一起更新面板和 workbuddy2api**。升级前请备份数据库、账号目录和配置。Windows 用户可覆盖安装，Docker 用户请拉取两份新镜像并重建容器。
+  - 新增的接单人数限制默认关闭。原来已启用「单账号接单」的用户无需改动设置。
+  - **固定接单人数**。在「设置 → 上游配置 → 并发与熔断」可指定每个版本固定接单的账号数。例如填 2，国内版和国际版各最多固定 2 个。手动停用或移除成员后，网关等在途请求结束再补位。限流、需重登和受限的账号仍占名额。定时任务不受影响。
+  - **复制脱敏诊断**。在请求日志中可复制状态码、耗时、错误类别和已知的等待秒数，方便反馈 503 和 429。诊断不包含账号标识、密钥、模型名、IP 或请求原文。
+  - **猫猫旅行**。修复已领养的猫处于空闲状态时，任务仍显示「无法确认旅行状态，已跳过」的问题。记录会标出哪一步未完成。遇到未开放的地点、次数已用完或无法确认状态时，仍会跳过。只有确认领奖成功才累计积分。
+  - **反复要求重登**。服务端明确提示访问令牌已过期时，即使本地显示还没到期，网关也会在下次使用前尝试为原账号续期。原请求不会自动重发。已撤销、拒绝续期或明确受限的账号仍需按提示处理。
+
 ## 2.15.0-1
 
 - Sync upstream image [ghcr.io/ithtelab/workbuddy-manager:2.15.0](https://github.com/ithtelab/workbuddy-manager/pkgs/container/workbuddy-manager).
