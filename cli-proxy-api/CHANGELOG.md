@@ -1,5 +1,18 @@
 # Changelog
 
+## 8.1.41-1
+
+- Sync upstream image [eceasy/cli-proxy-api:v8.1.41](https://hub.docker.com/r/eceasy/cli-proxy-api).
+- Upstream project: [router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI).
+- Upstream release: [v8.1.41](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.41).
+- Upstream changelog summary:
+  - `CLIProxyAPI_<version>_linux_<arch>.tar.gz` is the default Linux build. It supports dynamic library plugins and is built against a GLIBC 2.17 baseline.
+  - `CLIProxyAPI_<version>_linux_<arch>_no-plugin.tar.gz` is the portable Linux build for musl-based or older systems such as OpenWrt. It does not support dynamic library plugins.
+  - `CLIProxyAPI_<version>_freebsd_aarch64_no-plugin.tar.gz` is the FreeBSD arm64 build. It is built without CGO and does not support dynamic library plugins.
+  - fix(interactions): emit function_call.id and synthesize paired call_id for Gemini requests (cd7b7500b)
+  - Merge pull request #9397 from sususu98/fix/gemini-interactions-function-call-id-9396 (faf2aadf6)
+  - fix(interactions): preserve explicit tool ID pairing in mixed-ID Gemini waves (e464365cf)
+
 ## 8.1.40-1
 
 - Sync upstream image [eceasy/cli-proxy-api:v8.1.40](https://hub.docker.com/r/eceasy/cli-proxy-api).
