@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.1-1
+
+- Sync upstream image [seakee/cpa-manager-plus:2.0.1](https://hub.docker.com/r/seakee/cpa-manager-plus).
+- Upstream project: [seakee/CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus).
+- Upstream release: [v2.0.1](https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.1).
+- Upstream changelog summary:
+  - > 47 commits since v2.0.0 · 82 files changed
+  - > **语言**：[English ->](https://github.com/cpamp-hq/cpamp/blob/v2.0.1/docs/release-notes/v2.0.1-en.md) · [日本語 ->](https://github.com/cpamp-hq/cpamp/blob/v2.0.1/docs/release-...
+  - > **反馈与交流**：[GitHub Issues](https://github.com/cpamp-hq/cpamp/issues) · [Telegram 群](https://t.me/cpa_mp) · [QQ 群](https://qm.qq.com/q/p75iBd47Xc)
+  - **大库额度查询与后台维护性能优化**：为长期账号的额度候选快照查询补齐专用索引并收窄扫描范围（#1592），显著缩短大库下额度详情打开耗时；同时降低空闲清理、血缘历史查询、失败历史回填重试及已取消网关等待请求的无效磁盘 I/O 与锁争用。
+  - **1.x 到 v2 迁移体验与状态可见性全面改善（#1611）**：
+  - 迁移命令行在预检、备份复制、恢复与对账阶段通过标准错误流持续输出阶段提示、字节/行数进度与每 10 秒心跳，不再长时间静默；同步修复 Linux 原生迁移脚本在标准错误有输出时丢失预检阻断摘要的问题。
+
 ## 1.14.14-1
 
 - Sync upstream image [seakee/cpa-manager-plus:v1.14.14](https://hub.docker.com/r/seakee/cpa-manager-plus).
