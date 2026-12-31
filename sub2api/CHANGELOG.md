@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.34-1
+
+- Sync upstream image [weishaw/sub2api:0.2.34](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.34](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.34).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 优化网关无可用账号错误分类、OpenAI WebSocket 调度切号与风控 `invalid_prompt` 留证策略，并修复多协议兼容转换、Gemini 生图计费去重及运维告警静默等问题。
+  - OpenAI 账号连通性测试保留 API Key 已映射生图模型、修复透传模式下模型改写，并支持搜索与自定义输入测试模型
+  - 运维告警邮件级别与事件列表补充展示优先级说明，降低常规审计放行与请求取消等运行日志噪音
+  - 修复渠道模型限制误报 503 及非限流模型冷却（如模型不存在、套餐受限、临时不可调度）被误判为 429 的问题
+  - 修复 OpenAI WebSocket 传统调度未按传输协议过滤、协议不匹配误清 HTTP 粘性绑定、首轮拨号失败未切号及空闲连接持有请求上下文的问题
+
 ## 0.2.33-1
 
 - Sync upstream image [weishaw/sub2api:0.2.33](https://hub.docker.com/r/weishaw/sub2api).
