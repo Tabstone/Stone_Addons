@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.0-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.10.0](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.10.0 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.10.0).
+- Upstream changelog summary:
+  - > [!WARNING]
+  - > This version no longer supports the `Lockdown` protocol. For devices still using the `Lockdown` connection method, please re-pair and connect, or continue to use the older...
+  - >
+  - > 本版本已不再支持 `Lockdown` 协议。仍在使用该连接方式的设备，请重新配对连接，或继续使用旧版 v0.9.x。
+  - **docker**: Remove usbmuxd and libimobiledevice dependencies &nbsp;-&nbsp; by @bitxeno in https://github.com/bitxeno/atvloadly/issues/388...
+  - Add Apple Vision Pro (visionOS) support &nbsp;-&nbsp; by @gnanten and @cursoragent in https://github.com/bitxeno/atvloadly/issues/385...
+
 ## 0.9.6-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.9.6](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).

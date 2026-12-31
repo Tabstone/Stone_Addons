@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.2-1
+
+- Sync upstream image [seakee/cpa-manager-plus:2.0.2](https://hub.docker.com/r/seakee/cpa-manager-plus).
+- Upstream project: [seakee/CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus).
+- Upstream release: [v2.0.2](https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.2).
+- Upstream changelog summary:
+  - > 29 commits since v2.0.1 · 138 files changed
+  - > **语言**：[English ->](https://github.com/cpamp-hq/cpamp/blob/v2.0.2/docs/release-notes/v2.0.2-en.md) · [日本語 ->](https://github.com/cpamp-hq/cpamp/blob/v2.0.2/docs/release-...
+  - > **反馈与交流**：[GitHub Issues](https://github.com/cpamp-hq/cpamp/issues) · [Telegram 群](https://t.me/cpa_mp) · [QQ 群](https://qm.qq.com/q/p75iBd47Xc)
+  - **实时监控与用量分析支持多选客户端 API Key（#1626、#1207）**：
+  - 将客户端 API Key 筛选升级为多选下拉器，支持一次勾选多个 Key 合并查看汇总、图表与明细，并支持 URL 参数分享、本地状态保留与分析洞察跨页钻取。
+  - 同步优化多选切换过渡体验，勾选或切换 Key 时保持当前数据与列表稳定展示，消除整页骨架屏闪烁、列表闪空与下拉宽度跳动（#1639）。
+
 ## 2.0.1-1
 
 - Sync upstream image [seakee/cpa-manager-plus:2.0.1](https://hub.docker.com/r/seakee/cpa-manager-plus).
