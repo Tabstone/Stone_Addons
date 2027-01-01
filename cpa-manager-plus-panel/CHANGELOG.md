@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.4-1
+
+- Sync upstream image [seakee/cpa-manager-plus:2.0.4](https://hub.docker.com/r/seakee/cpa-manager-plus).
+- Upstream project: [seakee/CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus).
+- Upstream release: [v2.0.4](https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.4).
+- Upstream changelog summary:
+  - > **语言**：[English ->](https://github.com/cpamp-hq/cpamp/blob/v2.0.4/docs/release-notes/v2.0.4-en.md) · [日本語 ->](https://github.com/cpamp-hq/cpamp/blob/v2.0.4/docs/release-...
+  - > **反馈与交流**：[GitHub Issues](https://github.com/cpamp-hq/cpamp/issues) · [Telegram 群](https://t.me/cpa_mp) · [QQ 群](https://qm.qq.com/q/p75iBd47Xc)
+  - 修复接入 CPA 8.2.0 后仪表盘、请求监控和用量分析刷新时的 404 错误。
+  - 未配置渠道时可正常刷新。渠道读取失败时会单独提示，并保留已有统计。
+  - 多密钥渠道的监控数据可正确对应到各个密钥。
+  - 账号列表和详情页可再次下载原始凭证文件，批量下载会分别统计成功和失败的数量。
+
 ## 2.0.2-1
 
 - Sync upstream image [seakee/cpa-manager-plus:2.0.2](https://hub.docker.com/r/seakee/cpa-manager-plus).

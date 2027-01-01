@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.1-1
+
+- Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.10.1](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).
+- Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly).
+- Upstream release: [v0.10.1 - tvOS 17.4+](https://github.com/bitxeno/atvloadly/releases/tag/v0.10.1).
+- Upstream changelog summary:
+  - **i18n**: Shorten Russian IPA URL install mode label &nbsp;-&nbsp; by @akorshun in https://github.com/bitxeno/atvloadly/issues/391...
+  - **plumesign**: Bump to v2.7.1-patch.27 for UISupportedDevices removal and fix -20970 &nbsp;-&nbsp; by @rounder-moss[bot] and **bitxeno** in...
+  - > **macOS install**
+  - >
+  - > Homebrew: `brew install --cask bitxeno/tap/atvloadly`
+  - >
+
 ## 0.10.0-1
 
 - Sync upstream image [ghcr.io/bitxeno/atvloadly:v0.10.0](https://github.com/bitxeno/atvloadly/pkgs/container/atvloadly).

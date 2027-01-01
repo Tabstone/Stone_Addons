@@ -1,5 +1,18 @@
 # Changelog
 
+## 8.2.0-1
+
+- Sync upstream image [eceasy/cli-proxy-api:v8.2.0](https://hub.docker.com/r/eceasy/cli-proxy-api).
+- Upstream project: [router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI).
+- Upstream release: [v8.2.0](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.2.0).
+- Upstream changelog summary:
+  - `CLIProxyAPI_<version>_linux_<arch>.tar.gz` is the default Linux build. It supports dynamic library plugins and is built against a GLIBC 2.17 baseline.
+  - `CLIProxyAPI_<version>_linux_<arch>_no-plugin.tar.gz` is the portable Linux build for musl-based or older systems such as OpenWrt. It does not support dynamic library plugins.
+  - `CLIProxyAPI_<version>_freebsd_aarch64_no-plugin.tar.gz` is the FreeBSD arm64 build. It is built without CGO and does not support dynamic library plugins.
+  - refactor(management)!: retire built-in v0 management endpoints (ac8a167c0)
+  - Merge pull request #9463 from router-for-me/api (e60c856f3)
+  - chore: update AGENTS.md (96d7d7bb7)
+
 ## 8.1.43-1
 
 - Sync upstream image [eceasy/cli-proxy-api:v8.1.43](https://hub.docker.com/r/eceasy/cli-proxy-api).
