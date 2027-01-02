@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.35-1
+
+- Sync upstream image [weishaw/sub2api:0.2.35](https://hub.docker.com/r/weishaw/sub2api).
+- Upstream project: [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api).
+- Upstream release: [Sub2API 0.2.35](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.35).
+- Upstream changelog summary:
+  - > AI API Gateway Platform - 将 AI 订阅配额分发和管理
+  - 渠道状态页新增 24 小时可用率展示与排序记忆，修正批量生图按张计费与 Gemini 3.6–3.8 Flash 标准定价，并修复多协议转换、账号分组校验及后台导出等问题。
+  - 渠道状态监控：支持展示 24 小时滚动可用率，并记忆卡片排序偏好
+  - 同步 Gemini 3.6 / 3.7 / 3.8 Flash 官方标准定价（含 Priority 1.8× 倍率与显式缓存存储单价）
+  - 优化后台用户列表按最近使用时间排序的查询性能，避免扫描全量用量日志
+  - 修复批量生图误按 Token 单价计费、未执行分组与渠道模型限制，以及截断多字节消息破坏 UTF-8 导致任务卡死的问题
+
 ## 0.2.34-1
 
 - Sync upstream image [weishaw/sub2api:0.2.34](https://hub.docker.com/r/weishaw/sub2api).
