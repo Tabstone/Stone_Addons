@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.5-1
+
+- Sync upstream image [seakee/cpa-manager-plus:2.0.5](https://hub.docker.com/r/seakee/cpa-manager-plus).
+- Upstream project: [seakee/CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus).
+- Upstream release: [v2.0.5](https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.5).
+- Upstream changelog summary:
+  - > **语言**：[English ->](https://github.com/cpamp-hq/cpamp/blob/v2.0.5/docs/release-notes/v2.0.5-en.md) · [日本語 ->](https://github.com/cpamp-hq/cpamp/blob/v2.0.5/docs/release-...
+  - > **反馈与交流**：[GitHub Issues](https://github.com/cpamp-hq/cpamp/issues) · [Telegram 群](https://t.me/cpa_mp) · [QQ 群](https://qm.qq.com/q/p75iBd47Xc)
+  - **Codex 生图限流不再误停整个凭据**：当 Codex 凭据仅触发图像生成配额限流（429）时，不再自动禁用该凭据，也不会延长已有的文本配额冷却时间，同凭据的文本请求可继续正常使用。
+  - **通用插件配额更稳定、隔离更干净**：通用插件刷新仅返回套餐信息、部分数据或临时失败时，会保留已有配额窗口与原始观测时间；异常越界比例会被直接忽略，不再误显示为 `0%` 或 `100%`；切换插件绑定、配额来源或插件实例后自动清理旧来源残留配额。
+  - **前后端费用口径统一与不完整计价清晰标注**：仪表盘、实时监控、用量分析、年度回顾和账号配额窗口统一采用一致的计价规则，清晰区分明确配置的 `$0.00`、部分计价 `≈$X.XX` 与暂不可用 `—`；模型定价页将明确设置的 `$0.0000/1M` 与未配置 `--` 区分展示并拦截负数基础单价。
+  - **缺价不再隐藏配额窗口用量**：账号精简列表与详情抽屉在缺少或仅有部分费用数据时，仍正常展示真实 Token 用量与 Token / 请求预估。
+
 ## 2.0.4-1
 
 - Sync upstream image [seakee/cpa-manager-plus:2.0.4](https://hub.docker.com/r/seakee/cpa-manager-plus).
